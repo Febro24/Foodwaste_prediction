@@ -11,9 +11,17 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from threadpoolctl import threadpool_limits
-from .data import ROOT, DEFAULT, PLANNING, clean, profile, summarize
-from .learning import train, LEVELS, constrain, decision_scores
-from .patterns import discover
+try:
+    # Local development imports the app as ``backend.main``.
+    from .data import ROOT, DEFAULT, PLANNING, clean, profile, summarize
+    from .learning import train, LEVELS, constrain, decision_scores
+    from .patterns import discover
+except ImportError:
+    # Vercel's backend service root is this directory, so its entrypoint is
+    # imported as the top-level module ``main`` instead of ``backend.main``.
+    from data import ROOT, DEFAULT, PLANNING, clean, profile, summarize
+    from learning import train, LEVELS, constrain, decision_scores
+    from patterns import discover
 
 app = FastAPI(title="FoodWise")
 lock = RLock()
