@@ -1,0 +1,22 @@
+{
+  "name": "foodwise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.4",
+    "lucide-react": "0.468.0",
+    "@fontsource/inter": "5.2.5"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "tailwindcss": "4.1.13",
+    "@tailwindcss/vite": "4.1.13"
+  }
+}
